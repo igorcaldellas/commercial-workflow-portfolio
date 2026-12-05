@@ -4,8 +4,8 @@
  const stages=['discovery','technical','proposal','won','lost'];
  function seed(){
   const names=['Aurora Demo','Horizonte Demo','Vértice Demo','Nexo Demo','Prisma Demo','Atlas Demo'];
-  const companies=names.map((name,i)=>({id:'CO-'+(i+1),name,domain:'company'+(i+1)+'.example',segment:i%2?'Services':'Technology'}));
-  const contacts=Array.from({length:12},(_,i)=>({id:'CT-'+(i+1),companyId:companies[Math.floor(i/2)].id,name:'Demo Contact '+(i+1),email:'contact'+(i+1)+'@company'+(Math.floor(i/2)+1)+'.example',role:i%2?'Technical sponsor':'Business sponsor',status:i<8?'replied':'active',owner:'Demo Sales'}));
+  const companies=names.map((name,i)=>({id:'CO-'+(i+1),name,domain:'company'+(i+1)+'.example.com',segment:i%2?'Services':'Technology'}));
+  const contacts=Array.from({length:12},(_,i)=>({id:'CT-'+(i+1),companyId:companies[Math.floor(i/2)].id,name:'Demo Contact '+(i+1),email:'contact'+(i+1)+'@company'+(Math.floor(i/2)+1)+'.example.com',role:i%2?'Technical sponsor':'Business sponsor',status:i<8?'replied':'active',owner:'Demo Sales'}));
   const deals=Array.from({length:6},(_,i)=>({id:'OP-'+(i+1),companyId:companies[i].id,contactId:contacts[i*2].id,name:companies[i].name+' — Data platform',stage:stages[[0,1,2,3,4,0][i]],amount:i===5?null:[24000,36000,48000,60000,30000][i],problem:i===0?'':'Unify commercial reporting',owner:i===1?'':'Demo Sales',nextStep:i===2?'':'Review scope with sponsor',due:'2026-12-04',opened:'2026-11-01',closed:i===3||i===4?'2026-12-01':null}));
   const events=contacts.flatMap((c,i)=>[{id:'EV-touch-'+c.id,contactId:c.id,type:'outreach',at:'2026-11-20',channel:i%2?'Email':'LinkedIn'},...(i<8?[{id:'EV-reply-'+c.id,contactId:c.id,type:'reply',at:'2026-11-23',channel:i%2?'Email':'LinkedIn',evidence:'Synthetic reply: interested in understanding the approach.'}]:[]),...(i<6?[{id:'EV-book-'+c.id,contactId:c.id,type:'booked',at:'2026-11-24',channel:'Calendar'}]:[]),...(i<4?[{id:'EV-held-'+c.id,contactId:c.id,type:'held',at:'2026-11-27',channel:'Calendar'}]:[])]);
   return {version:1,asOf,companies,contacts,deals,events};
