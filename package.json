@@ -5,7 +5,7 @@
   "description": "Independent commercial workflow and analytics portfolio using synthetic data only",
   "scripts": {
     "start": "node scripts/serve.cjs",
-    "test": "node tests/sales-model.test.cjs && node tests/public-files.test.cjs"
+    "test": "node tests/sales-model.test.cjs && node tests/public-files.test.cjs && node tests/operations.test.cjs"
   },
   "engines": {
     "node": ">=20"

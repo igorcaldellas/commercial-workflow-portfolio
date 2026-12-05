@@ -8,6 +8,12 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 ## O que explorar
 
+### Laboratório integrado de operações comerciais
+
+Abra **Commercial Operations Lab** na página inicial. CRM, indicadores, qualidade e critérios de avanço usam a mesma base sintética: seis empresas, doze contatos e seis oportunidades. Registre uma resposta, simule uma reunião e confira a atualização do dashboard. Os CSVs reproduzíveis permitem montar o mesmo cenário no HubSpot pessoal, sem expor o acesso ao CRM.
+
+O modelo, as fórmulas, o roteiro e os limites da importação estão em [OPERATIONS-LAB.md](OPERATIONS-LAB.md). Esta experiência é independente dos cenários anteriores abaixo; não há sincronização autenticada em tempo real.
+
 ### Laboratório do fluxo comercial
 
 Jornada da prospecção à passagem para delivery: qualificação, abordagem, discovery, avaliação técnica, proposta, negociação e contrato. Cada etapa explica o objetivo, o que registrar e o critério para avançar.
