@@ -48,7 +48,7 @@ Current stage distribution is **not historical conversion**. Won contract value 
 
 Amounts are displayed in BRL by an explicit assumption of this demonstration, with no currency conversion or real financial attribution.
 
-## n8n: prepared manual workflow
+## n8n: validated local manual workflow
 
 1. Run `python projects/commercial-intelligence/local_api.py` on the same computer as n8n.
 2. In a local n8n Community instance, import `n8n/commercial-intelligence.json`.
@@ -60,7 +60,7 @@ The workflow has **no credentials, schedule, webhook or send nodes** and is expo
 
 The host-native loopback address assumes **n8n runs directly on the same host**. It is not a Docker recipe; don't replace the address or expose a tunnel without reviewing the deployment model. Self-hosted n8n Community software is free; hosting and connected services can cost money. No n8n account or service was provisioned by this project.
 
-**Validation boundary:** the graph, safety code and the actual local HTTP/Python path are tested. Import and execution inside an n8n instance remain a manual acceptance step when n8n is available. Do not present the exported JSON as a production deployment.
+**Validation:** imported and executed in local n8n Community 2.50.8 on 2026-12-07. Two successful runs returned identical metrics without accumulating records. The exported workflow remains inactive and manual; this is not a production deployment.
 
 ## Power BI Desktop project
 
@@ -74,7 +74,7 @@ Open `powerbi/CommercialIntelligence.pbip` in Power BI Desktop (enable project/P
 
 `build_assets.py` regenerates the embedded model from the latest deterministic ETL outputs. Run it after changing the synthetic source, then reopen and refresh Desktop. n8n does **not** refresh Power BI Desktop or publish a dashboard automatically.
 
-The PBIR files are validated against official Microsoft JSON schemas by `validate_bi.py` (optional developer dependency: `jsonschema==4.26.0`). Schema validation and checking referenced fields do not execute DAX or Power Query. **Opening, refreshing and visual acceptance in Power BI Desktop are still pending on a computer with Desktop installed.** No PBIX or screenshot is claimed as Desktop-rendered.
+The PBIR files are validated against official Microsoft JSON schemas by `validate_bi.py` (optional developer dependency: `jsonschema==4.26.0`). On 2026-12-07, Power BI Desktop 2.160.1151.0 opened the PBIP and refreshed the seven tables. All three pages and 15 visuals rendered. Displayed DAX totals matched Python: 50 deals, 8 won, 6 lost, 57.1% win rate; 120 reached, 40 replies, 24 booked and 18 held meetings; 3 missing amounts and 45 missing owners. Selecting the Email bar changed reached/replies to 40/20. This validates the measures used by those visuals, not every possible custom measure. The missing PBIR version metadata found by Desktop has been fixed in the generator.
 
 Power BI Desktop authoring is free. This project doesn't provision Power BI Service, paid licenses, refresh gateways or public sharing. The browser preview is a separate HTML preview of the Python output, clearly labeled, not embedded Power BI.
 

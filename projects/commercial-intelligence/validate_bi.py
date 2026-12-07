@@ -36,4 +36,4 @@ if __name__=='__main__':
         if errors:
             raise ValueError(str(p.relative_to(root))+': '+ '; '.join(e.message for e in errors[:3]))
         checked+=1
-    print(json.dumps({'pbir_files_validated':checked,'desktop_opened':False}))
+    print(json.dumps({'pbir_files_validated':checked,'validation_scope':'JSON schemas only; see VALIDATION.md for Desktop acceptance'}))

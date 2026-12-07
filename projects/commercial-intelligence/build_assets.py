@@ -49,6 +49,7 @@ def build():
     write(bi/'CommercialIntelligence.SemanticModel/model.bim',{'name':'CommercialIntelligence','compatibilityLevel':1600,'model':{'culture':'en-US','defaultPowerBIDataSourceVersion':'powerBI_V3','tables':model_tables,'relationships':relationships,'annotations':[{'name':'SyntheticDataOnly','value':'true'}]}})
     write(bi/'CommercialIntelligence.Report/definition.pbir',{'version':'4.0','datasetReference':{'byPath':{'path':'../CommercialIntelligence.SemanticModel'}}})
     base='https://developer.microsoft.com/json-schemas/fabric/item/report/definition/'
+    write(bi/'CommercialIntelligence.Report/definition/version.json',{'$schema':base+'versionMetadata/1.0.0/schema.json','version':'2.0.0'})
     write(bi/'CommercialIntelligence.Report/definition/report.json',{'$schema':base+'report/2.0.0/schema.json','themeCollection':{}})
     pages=[('overview','Pipeline e resultados',['Deals','Won','Lost','Win Rate'],'Stages','stage','Deals'),('engagement','Atividades e reuniões',['Reached','Replies','Meetings Booked','Meetings Held'],'Events','channel','Replies'),('quality','Qualidade dos dados',['Missing Amounts','Missing Owners','Contacts','Reply Rate'],'Companies','segment','Deals')]
     write(bi/'CommercialIntelligence.Report/definition/pages/pages.json',{'$schema':base+'pagesMetadata/1.0.0/schema.json','pageOrder':[p[0] for p in pages],'activePageName':'overview'})

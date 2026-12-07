@@ -43,7 +43,7 @@ Com o Power BI Desktop instalado, abra `powerbi/CommercialIntelligence.pbip` e a
 4. Crie um segmentador por `Companies[segment]` e confira os mesmos totais na prévia HTML.
 5. Crie uma medida com `DIVIDE` para a proporção de reuniões realizadas. Explique por que não corresponde necessariamente à taxa histórica de comparecimento de uma coorte real.
 
-Você deve conseguir explicar: Power Query, modelo de dados, contexto de filtro, DAX, medidas, segmentação, qualidade e limites dos indicadores. A abertura e a renderização no Desktop ainda são a etapa de aceitação pendente; validação de JSON não executa DAX ou M.
+Você deve conseguir explicar: Power Query, modelo de dados, contexto de filtro, DAX, medidas, segmentação, qualidade e limites dos indicadores. O projeto foi aberto e atualizado no Desktop em 07/12/2026, com três páginas e 15 visuais conferidos. A seleção do canal Email retornou 40 alcançados e 20 respostas; os totais coincidiram com o Python. A validação de JSON continua sendo uma checagem complementar, pois não executa DAX ou M.
 
 ## Como demonstrar em uma entrevista
 

@@ -12,7 +12,7 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 [Explore a prévia analítica](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/intelligence.html) e o [projeto reproduzível](projects/commercial-intelligence/README.md). A base fictícia existente de 30 empresas, 120 contatos e 50 oportunidades alimenta um pipeline Python sem dependências, um adaptador HTTP local para fluxo manual n8n e um projeto Power BI PBIP com Power Query, 14 medidas DAX e três páginas.
 
-Python e o caminho HTTP local foram executados e testados. O fluxo n8n está preparado para importação; o Power BI passou por validação estrutural dos arquivos PBIR. A execução dentro do n8n e a abertura/atualização no Power BI Desktop ainda dependem dessas ferramentas instaladas. A prévia no navegador é HTML, não Power BI incorporado. Nenhuma conta real ou envio é utilizado.
+Python e o fluxo n8n foram executados localmente com sucesso, inclusive em reexecução. O relatório foi aberto e atualizado no Power BI Desktop: três páginas, 15 visuais e indicadores conferidos. A prévia no navegador é HTML, não Power BI incorporado. Nenhuma conta comercial ou envio é utilizado.
 
 ### Laboratório integrado de operações comerciais
 
