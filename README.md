@@ -4,13 +4,13 @@ Portfólio independente de **Igor Caldellas**, Business Development Manager com 
 
 O projeto demonstra como organizo um processo comercial e transformo atividades em informação para decisão. Estruturei e opero processos comerciais com ampla autonomia; esta implementação pública é uma demonstração independente, com dados inteiramente fictícios.
 
-**Demonstração online:** [portfolio.igorcaldellas.workers.dev](https://portfolio.igorcaldellas.workers.dev) · [Português](https://portfolio.igorcaldellas.workers.dev/pt)
+**Demonstração online atualizada:** [Portfólio](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site) · [Português](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/pt.html)
 
 ## O que explorar
 
 ### Python, n8n e Power BI — Commercial Intelligence Lab
 
-[Explore a prévia analítica](https://portfolio.igorcaldellas.workers.dev/intelligence.html) e o [projeto reproduzível](projects/commercial-intelligence/README.md). A base fictícia existente de 30 empresas, 120 contatos e 50 oportunidades alimenta um pipeline Python sem dependências, um adaptador HTTP local para fluxo manual n8n e um projeto Power BI PBIP com Power Query, 14 medidas DAX e três páginas.
+[Explore a prévia analítica](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/intelligence.html) e o [projeto reproduzível](projects/commercial-intelligence/README.md). A base fictícia existente de 30 empresas, 120 contatos e 50 oportunidades alimenta um pipeline Python sem dependências, um adaptador HTTP local para fluxo manual n8n e um projeto Power BI PBIP com Power Query, 14 medidas DAX e três páginas.
 
 Python e o caminho HTTP local foram executados e testados. O fluxo n8n está preparado para importação; o Power BI passou por validação estrutural dos arquivos PBIR. A execução dentro do n8n e a abertura/atualização no Power BI Desktop ainda dependem dessas ferramentas instaladas. A prévia no navegador é HTML, não Power BI incorporado. Nenhuma conta real ou envio é utilizado.
 
@@ -45,6 +45,8 @@ Abra [http://127.0.0.1:4174](http://127.0.0.1:4174). Para português, use `/pt.h
 Se o Node estiver disponível sem o comando `npm`, execute `node scripts/serve.cjs` diretamente. Não é necessário executar `npm install`.
 
 ## Como testar
+
+O GitHub Actions executa as verificações de Python e JavaScript a cada push. A cópia adicional em GitHub Pages é opcional, pelo acionamento manual `publish_pages`; a publicação principal do site segue na hospedagem acima. A falha observada na publicação antiga de Pages não foi falha dos testes.
 
 ```sh
 npm test
