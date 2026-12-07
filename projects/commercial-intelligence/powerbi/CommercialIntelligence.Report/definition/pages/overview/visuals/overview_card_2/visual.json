@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "overview_card_2",
+  "position": {
+    "x": 652,
+    "y": 40,
+    "z": 2,
+    "height": 170,
+    "width": 290,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Deals"
+                    }
+                  },
+                  "Property": "Lost"
+                }
+              },
+              "queryRef": "Deals.Lost",
+              "displayName": "Lost"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

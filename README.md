@@ -8,6 +8,12 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 ## O que explorar
 
+### Python, n8n e Power BI — Commercial Intelligence Lab
+
+[Explore a prévia analítica](https://portfolio.igorcaldellas.workers.dev/intelligence.html) e o [projeto reproduzível](projects/commercial-intelligence/README.md). A base fictícia existente de 30 empresas, 120 contatos e 50 oportunidades alimenta um pipeline Python sem dependências, um adaptador HTTP local para fluxo manual n8n e um projeto Power BI PBIP com Power Query, 14 medidas DAX e três páginas.
+
+Python e o caminho HTTP local foram executados e testados. O fluxo n8n está preparado para importação; o Power BI passou por validação estrutural dos arquivos PBIR. A execução dentro do n8n e a abertura/atualização no Power BI Desktop ainda dependem dessas ferramentas instaladas. A prévia no navegador é HTML, não Power BI incorporado. Nenhuma conta real ou envio é utilizado.
+
 ### Laboratório integrado de operações comerciais
 
 Abra **Commercial Operations Lab** na página inicial. CRM, indicadores, qualidade e critérios de avanço usam a mesma base sintética: seis empresas, doze contatos e seis oportunidades. Registre uma resposta, simule uma reunião e confira a atualização do dashboard. Os CSVs reproduzíveis permitem montar o mesmo cenário no HubSpot pessoal, sem expor o acesso ao CRM.

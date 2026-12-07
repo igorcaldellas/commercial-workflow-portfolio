@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "quality_card_3",
+  "position": {
+    "x": 962,
+    "y": 40,
+    "z": 3,
+    "height": 170,
+    "width": 290,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Deals"
+                    }
+                  },
+                  "Property": "Reply Rate"
+                }
+              },
+              "queryRef": "Deals.Reply Rate",
+              "displayName": "Reply Rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

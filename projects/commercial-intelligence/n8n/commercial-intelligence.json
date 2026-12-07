@@ -1,0 +1,82 @@
+{
+  "name": "Commercial Intelligence — synthetic manual run",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "python",
+      "name": "Run local Python ETL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8766/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dataset\":\"synthetic-v1\"}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "quality",
+      "name": "Check safety and report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nif (!r.ok || r.metrics.synthetic !== true || r.metrics.messages_sent !== 0 || r.metrics.external_requests !== 0 || r.metrics.llm_calls !== 0) throw new Error(\"Synthetic safety gate failed\");\nreturn [{json:{status:\"ready\",metrics:r.metrics,next_step:\"Open the Power BI project; refresh is manual. No messages sent.\"}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Run local Python ETL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run local Python ETL": {
+      "main": [
+        [
+          {
+            "node": "Check safety and report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

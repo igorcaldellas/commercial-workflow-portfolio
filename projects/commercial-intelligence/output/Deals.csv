@@ -1,0 +1,51 @@
+deal_id,company_id,contact_id,stage_id,amount,owner,opened,closed,outcome
+OP-1,CO-1,CT-1,1,24000,Demo Sales,2026-11-01,,open
+OP-2,CO-2,CT-3,2,36000,,2026-11-01,,open
+OP-3,CO-3,CT-5,3,48000,Demo Sales,2026-11-01,,open
+OP-4,CO-4,CT-7,6,60000,Demo Sales,2026-11-01,2026-12-01,won
+OP-5,CO-5,CT-9,7,30000,Demo Sales,2026-11-01,2026-12-01,lost
+OP-6,CO-6,CT-11,1,,Demo Sales,2026-11-01,,open
+OP-7,CO-7,CT-19,1,66100,,,,open
+OP-8,CO-8,CT-20,1,73400,,,,open
+OP-9,CO-9,CT-21,1,80700,,,,open
+OP-10,CO-10,CT-22,1,88000,,,,open
+OP-11,CO-11,CT-23,1,95300,,,,open
+OP-12,CO-12,CT-24,1,102600,,,,open
+OP-13,CO-13,CT-25,1,109900,,,,open
+OP-14,CO-14,CT-26,1,117200,,,,open
+OP-15,CO-15,CT-27,2,124500,,,,open
+OP-16,CO-16,CT-28,2,131800,,,,open
+OP-17,CO-17,CT-29,2,,,,,open
+OP-18,CO-18,CT-30,2,146400,,,,open
+OP-19,CO-19,CT-31,2,153700,,,,open
+OP-20,CO-20,CT-32,2,161000,,,,open
+OP-21,CO-21,CT-33,2,168300,,,,open
+OP-22,CO-22,CT-34,3,175600,,,,open
+OP-23,CO-23,CT-35,3,182900,,,,open
+OP-24,CO-24,CT-36,3,190200,,,,open
+OP-25,CO-25,CT-37,3,17500,,,,open
+OP-26,CO-26,CT-38,3,24800,,,,open
+OP-27,CO-27,CT-39,3,32100,,,,open
+OP-28,CO-28,CT-40,3,39400,,,,open
+OP-29,CO-29,CT-41,4,46700,,,,open
+OP-30,CO-30,CT-42,4,54000,,,,open
+OP-31,CO-1,CT-1,4,61300,,,,open
+OP-32,CO-2,CT-3,4,68600,,,,open
+OP-33,CO-3,CT-5,4,75900,,,,open
+OP-34,CO-4,CT-7,4,,,,,open
+OP-35,CO-5,CT-9,5,90500,,,,open
+OP-36,CO-6,CT-11,5,97800,,,,open
+OP-37,CO-7,CT-19,5,105100,,,,open
+OP-38,CO-8,CT-20,5,112400,,,,open
+OP-39,CO-9,CT-21,6,119700,,,,won
+OP-40,CO-10,CT-22,6,127000,,,,won
+OP-41,CO-11,CT-23,6,134300,,,,won
+OP-42,CO-12,CT-24,6,141600,,,,won
+OP-43,CO-13,CT-25,6,148900,,,,won
+OP-44,CO-14,CT-26,6,156200,,,,won
+OP-45,CO-15,CT-27,6,163500,,,,won
+OP-46,CO-16,CT-28,7,170800,,,,lost
+OP-47,CO-17,CT-29,7,178100,,,,lost
+OP-48,CO-18,CT-30,7,185400,,,,lost
+OP-49,CO-19,CT-31,7,192700,,,,lost
+OP-50,CO-20,CT-32,7,20000,,,,lost

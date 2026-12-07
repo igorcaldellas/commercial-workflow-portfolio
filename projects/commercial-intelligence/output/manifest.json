@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "dataset": "synthetic-v1",
+  "files": {
+    "Companies.csv": "36f51910e86c65dd997d0bca36dd069cf82b0f642f7098c985d008db744c7fe2",
+    "Contacts.csv": "c06779bec9738c3ca5c5abde4e5efb27eff1aa4702b865623738c503aa3e423d",
+    "Dates.csv": "12b2d55b2ca726787b102b27f43091ac38f91c954c75a1a4429a557ab19d79a5",
+    "Deals.csv": "6f6a76048c8d24dc7b859e6296f875d2cfb1cebd352a57375fe7a12d247208aa",
+    "Events.csv": "3381c27113246aaf17f64dde3894f688c776e004a658625ac7a2036f0f52b07d",
+    "Meetings.csv": "0208240656f150a4f2059e5771997b9c4bfe8a77c86f7174f2c08f2443535c40",
+    "metrics.json": "40b39e12710d1a66bc4eef8a89bdb299aa9ce4211ac579872aa62de2f2d89f91",
+    "quality.json": "db64004df266b62d32f13db045b9d18d1e8b3db2a8c6858412cd99fd21e1ce95",
+    "Stages.csv": "e2c46d59466529c92091123ed3757c031bff1bb9d92ccfd4cf22391a80b72f54"
+  }
+}

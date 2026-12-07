@@ -1,0 +1,27 @@
+Contacts = DISTINCTCOUNT(Contacts[contact_id])
+
+Deals = DISTINCTCOUNT(Deals[deal_id])
+
+Won = CALCULATE([Deals], Deals[outcome] = "won")
+
+Lost = CALCULATE([Deals], Deals[outcome] = "lost")
+
+Win Rate = DIVIDE([Won], [Won] + [Lost])
+
+Open Pipeline = CALCULATE(SUM(Deals[amount]), Deals[outcome] = "open")
+
+Contracted Value = CALCULATE(SUM(Deals[amount]), Deals[outcome] = "won")
+
+Reached = CALCULATE(DISTINCTCOUNT(Events[contact_id]), Events[type] = "outreach")
+
+Replies = CALCULATE(DISTINCTCOUNT(Events[contact_id]), Events[type] = "reply")
+
+Reply Rate = DIVIDE([Replies], [Reached])
+
+Meetings Booked = DISTINCTCOUNT(Meetings[meeting_id])
+
+Meetings Held = CALCULATE(DISTINCTCOUNT(Meetings[meeting_id]), Meetings[state] = "held")
+
+Missing Amounts = COUNTROWS(FILTER(Deals, ISBLANK(Deals[amount])))
+
+Missing Owners = COUNTROWS(FILTER(Deals, ISBLANK(Deals[owner]) || Deals[owner] = ""))

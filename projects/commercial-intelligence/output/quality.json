@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "rejected": [
+    {
+      "id": "ACT-1",
+      "reason": "duplicate_event"
+    },
+    {
+      "id": "ORPHAN-DEMO",
+      "reason": "orphan_contact"
+    }
+  ],
+  "reason_counts": {
+    "duplicate_event": 1,
+    "orphan_contact": 1
+  }
+}

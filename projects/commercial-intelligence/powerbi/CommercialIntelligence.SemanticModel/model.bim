@@ -1,0 +1,503 @@
+{
+  "name": "CommercialIntelligence",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Companies",
+        "columns": [
+          {
+            "name": "company_id",
+            "dataType": "string",
+            "sourceColumn": "company_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "company",
+            "dataType": "string",
+            "sourceColumn": "company",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Companies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"company_id,company,segment#(lf)CO-1,Aurora Demo,Technology#(lf)CO-2,Horizonte Demo,Services#(lf)CO-3,Vértice Demo,Technology#(lf)CO-4,Nexo Demo,Services#(lf)CO-5,Prisma Demo,Technology#(lf)CO-6,Atlas Demo,Services#(lf)CO-7,Demo Company 07,Financial Services#(lf)CO-8,Demo Company 08,Retail#(lf)CO-9,Demo Company 09,Logistics and Supply Chain#(lf)CO-10,Demo Company 10,Education Management#(lf)CO-11,Demo Company 11,Information Technology and Services#(lf)CO-12,Demo Company 12,Financial Services#(lf)CO-13,Demo Company 13,Retail#(lf)CO-14,Demo Company 14,Logistics and Supply Chain#(lf)CO-15,Demo Company 15,Education Management#(lf)CO-16,Demo Company 16,Information Technology and Services#(lf)CO-17,Demo Company 17,Financial Services#(lf)CO-18,Demo Company 18,Retail#(lf)CO-19,Demo Company 19,Logistics and Supply Chain#(lf)CO-20,Demo Company 20,Education Management#(lf)CO-21,Demo Company 21,Information Technology and Services#(lf)CO-22,Demo Company 22,Financial Services#(lf)CO-23,Demo Company 23,Retail#(lf)CO-24,Demo Company 24,Logistics and Supply Chain#(lf)CO-25,Demo Company 25,Education Management#(lf)CO-26,Demo Company 26,Information Technology and Services#(lf)CO-27,Demo Company 27,Financial Services#(lf)CO-28,Demo Company 28,Retail#(lf)CO-29,Demo Company 29,Logistics and Supply Chain#(lf)CO-30,Demo Company 30,Education Management#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"company_id\", type text}, {\"company\", type text}, {\"segment\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Contacts",
+        "columns": [
+          {
+            "name": "contact_id",
+            "dataType": "string",
+            "sourceColumn": "contact_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "company_id",
+            "dataType": "string",
+            "sourceColumn": "company_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "sourceColumn": "email",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lifecycle",
+            "dataType": "string",
+            "sourceColumn": "lifecycle",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Contacts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"contact_id,company_id,name,email,lifecycle#(lf)CT-1,CO-1,Demo Contact 1,contact1@company1.example.com,Opportunity#(lf)CT-2,CO-1,Demo Contact 2,contact2@company1.example.com,Marketing Qualified Lead#(lf)CT-3,CO-2,Demo Contact 3,contact3@company2.example.com,Opportunity#(lf)CT-4,CO-2,Demo Contact 4,contact4@company2.example.com,Lead#(lf)CT-5,CO-3,Demo Contact 5,contact5@company3.example.com,Opportunity#(lf)CT-6,CO-3,Demo Contact 6,contact6@company3.example.com,Sales Qualified Lead#(lf)CT-7,CO-4,Demo Contact 7,contact7@company4.example.com,Customer#(lf)CT-8,CO-4,Demo Contact 8,contact8@company4.example.com,Marketing Qualified Lead#(lf)CT-9,CO-5,Demo Contact 9,contact9@company5.example.com,Opportunity#(lf)CT-10,CO-5,Demo Contact 10,contact10@company5.example.com,Lead#(lf)CT-11,CO-6,Demo Contact 11,contact11@company6.example.com,Opportunity#(lf)CT-12,CO-6,Demo Contact 12,contact12@company6.example.com,Sales Qualified Lead#(lf)CT-13,CO-1,Demo Contact 13,contact13@company1.example.com,Lead#(lf)CT-14,CO-2,Demo Contact 14,contact14@company2.example.com,Marketing Qualified Lead#(lf)CT-15,CO-3,Demo Contact 15,contact15@company3.example.com,Sales Qualified Lead#(lf)CT-16,CO-4,Demo Contact 16,contact16@company4.example.com,Lead#(lf)CT-17,CO-5,Demo Contact 17,contact17@company5.example.com,Marketing Qualified Lead#(lf)CT-18,CO-6,Demo Contact 18,contact18@company6.example.com,Sales Qualified Lead#(lf)CT-19,CO-7,Demo Contact 19,contact19@company7.example.com,Opportunity#(lf)CT-20,CO-8,Demo Contact 20,contact20@company8.example.com,Opportunity#(lf)CT-21,CO-9,Demo Contact 21,contact21@company9.example.com,Customer#(lf)CT-22,CO-10,Demo Contact 22,contact22@company10.example.com,Customer#(lf)CT-23,CO-11,Demo Contact 23,contact23@company11.example.com,Customer#(lf)CT-24,CO-12,Demo Contact 24,contact24@company12.example.com,Customer#(lf)CT-25,CO-13,Demo Contact 25,contact25@company13.example.com,Customer#(lf)CT-26,CO-14,Demo Contact 26,contact26@company14.example.com,Customer#(lf)CT-27,CO-15,Demo Contact 27,contact27@company15.example.com,Customer#(lf)CT-28,CO-16,Demo Contact 28,contact28@company16.example.com,Opportunity#(lf)CT-29,CO-17,Demo Contact 29,contact29@company17.example.com,Opportunity#(lf)CT-30,CO-18,Demo Contact 30,contact30@company18.example.com,Opportunity#(lf)CT-31,CO-19,Demo Contact 31,contact31@company19.example.com,Opportunity#(lf)CT-32,CO-20,Demo Contact 32,contact32@company20.example.com,Opportunity#(lf)CT-33,CO-21,Demo Contact 33,contact33@company21.example.com,Opportunity#(lf)CT-34,CO-22,Demo Contact 34,contact34@company22.example.com,Opportunity#(lf)CT-35,CO-23,Demo Contact 35,contact35@company23.example.com,Opportunity#(lf)CT-36,CO-24,Demo Contact 36,contact36@company24.example.com,Opportunity#(lf)CT-37,CO-25,Demo Contact 37,contact37@company25.example.com,Opportunity#(lf)CT-38,CO-26,Demo Contact 38,contact38@company26.example.com,Opportunity#(lf)CT-39,CO-27,Demo Contact 39,contact39@company27.example.com,Opportunity#(lf)CT-40,CO-28,Demo Contact 40,contact40@company28.example.com,Opportunity#(lf)CT-41,CO-29,Demo Contact 41,contact41@company29.example.com,Opportunity#(lf)CT-42,CO-30,Demo Contact 42,contact42@company30.example.com,Opportunity#(lf)CT-43,CO-1,Demo Contact 43,contact43@company1.example.com,Lead#(lf)CT-44,CO-2,Demo Contact 44,contact44@company2.example.com,Marketing Qualified Lead#(lf)CT-45,CO-3,Demo Contact 45,contact45@company3.example.com,Sales Qualified Lead#(lf)CT-46,CO-4,Demo Contact 46,contact46@company4.example.com,Lead#(lf)CT-47,CO-5,Demo Contact 47,contact47@company5.example.com,Marketing Qualified Lead#(lf)CT-48,CO-6,Demo Contact 48,contact48@company6.example.com,Sales Qualified Lead#(lf)CT-49,CO-7,Demo Contact 49,contact49@company7.example.com,Lead#(lf)CT-50,CO-8,Demo Contact 50,contact50@company8.example.com,Marketing Qualified Lead#(lf)CT-51,CO-9,Demo Contact 51,contact51@company9.example.com,Sales Qualified Lead#(lf)CT-52,CO-10,Demo Contact 52,contact52@company10.example.com,Lead#(lf)CT-53,CO-11,Demo Contact 53,contact53@company11.example.com,Marketing Qualified Lead#(lf)CT-54,CO-12,Demo Contact 54,contact54@company12.example.com,Sales Qualified Lead#(lf)CT-55,CO-13,Demo Contact 55,contact55@company13.example.com,Lead#(lf)CT-56,CO-14,Demo Contact 56,contact56@company14.example.com,Marketing Qualified Lead#(lf)CT-57,CO-15,Demo Contact 57,contact57@company15.example.com,Sales Qualified Lead#(lf)CT-58,CO-16,Demo Contact 58,contact58@company16.example.com,Lead#(lf)CT-59,CO-17,Demo Contact 59,contact59@company17.example.com,Marketing Qualified Lead#(lf)CT-60,CO-18,Demo Contact 60,contact60@company18.example.com,Sales Qualified Lead#(lf)CT-61,CO-19,Demo Contact 61,contact61@company19.example.com,Lead#(lf)CT-62,CO-20,Demo Contact 62,contact62@company20.example.com,Marketing Qualified Lead#(lf)CT-63,CO-21,Demo Contact 63,contact63@company21.example.com,Sales Qualified Lead#(lf)CT-64,CO-22,Demo Contact 64,contact64@company22.example.com,Lead#(lf)CT-65,CO-23,Demo Contact 65,contact65@company23.example.com,Marketing Qualified Lead#(lf)CT-66,CO-24,Demo Contact 66,contact66@company24.example.com,Sales Qualified Lead#(lf)CT-67,CO-25,Demo Contact 67,contact67@company25.example.com,Lead#(lf)CT-68,CO-26,Demo Contact 68,contact68@company26.example.com,Marketing Qualified Lead#(lf)CT-69,CO-27,Demo Contact 69,contact69@company27.example.com,Sales Qualified Lead#(lf)CT-70,CO-28,Demo Contact 70,contact70@company28.example.com,Lead#(lf)CT-71,CO-29,Demo Contact 71,contact71@company29.example.com,Marketing Qualified Lead#(lf)CT-72,CO-30,Demo Contact 72,contact72@company30.example.com,Sales Qualified Lead#(lf)CT-73,CO-1,Demo Contact 73,contact73@company1.example.com,Lead#(lf)CT-74,CO-2,Demo Contact 74,contact74@company2.example.com,Marketing Qualified Lead#(lf)CT-75,CO-3,Demo Contact 75,contact75@company3.example.com,Sales Qualified Lead#(lf)CT-76,CO-4,Demo Contact 76,contact76@company4.example.com,Lead#(lf)CT-77,CO-5,Demo Contact 77,contact77@company5.example.com,Marketing Qualified Lead#(lf)CT-78,CO-6,Demo Contact 78,contact78@company6.example.com,Sales Qualified Lead#(lf)CT-79,CO-7,Demo Contact 79,contact79@company7.example.com,Lead#(lf)CT-80,CO-8,Demo Contact 80,contact80@company8.example.com,Marketing Qualified Lead#(lf)CT-81,CO-9,Demo Contact 81,contact81@company9.example.com,Sales Qualified Lead#(lf)CT-82,CO-10,Demo Contact 82,contact82@company10.example.com,Lead#(lf)CT-83,CO-11,Demo Contact 83,contact83@company11.example.com,Marketing Qualified Lead#(lf)CT-84,CO-12,Demo Contact 84,contact84@company12.example.com,Sales Qualified Lead#(lf)CT-85,CO-13,Demo Contact 85,contact85@company13.example.com,Lead#(lf)CT-86,CO-14,Demo Contact 86,contact86@company14.example.com,Marketing Qualified Lead#(lf)CT-87,CO-15,Demo Contact 87,contact87@company15.example.com,Sales Qualified Lead#(lf)CT-88,CO-16,Demo Contact 88,contact88@company16.example.com,Lead#(lf)CT-89,CO-17,Demo Contact 89,contact89@company17.example.com,Marketing Qualified Lead#(lf)CT-90,CO-18,Demo Contact 90,contact90@company18.example.com,Sales Qualified Lead#(lf)CT-91,CO-19,Demo Contact 91,contact91@company19.example.com,Lead#(lf)CT-92,CO-20,Demo Contact 92,contact92@company20.example.com,Marketing Qualified Lead#(lf)CT-93,CO-21,Demo Contact 93,contact93@company21.example.com,Sales Qualified Lead#(lf)CT-94,CO-22,Demo Contact 94,contact94@company22.example.com,Lead#(lf)CT-95,CO-23,Demo Contact 95,contact95@company23.example.com,Marketing Qualified Lead#(lf)CT-96,CO-24,Demo Contact 96,contact96@company24.example.com,Sales Qualified Lead#(lf)CT-97,CO-25,Demo Contact 97,contact97@company25.example.com,Lead#(lf)CT-98,CO-26,Demo Contact 98,contact98@company26.example.com,Marketing Qualified Lead#(lf)CT-99,CO-27,Demo Contact 99,contact99@company27.example.com,Sales Qualified Lead#(lf)CT-100,CO-28,Demo Contact 100,contact100@company28.example.com,Lead#(lf)CT-101,CO-29,Demo Contact 101,contact101@company29.example.com,Marketing Qualified Lead#(lf)CT-102,CO-30,Demo Contact 102,contact102@company30.example.com,Sales Qualified Lead#(lf)CT-103,CO-1,Demo Contact 103,contact103@company1.example.com,Lead#(lf)CT-104,CO-2,Demo Contact 104,contact104@company2.example.com,Marketing Qualified Lead#(lf)CT-105,CO-3,Demo Contact 105,contact105@company3.example.com,Sales Qualified Lead#(lf)CT-106,CO-4,Demo Contact 106,contact106@company4.example.com,Lead#(lf)CT-107,CO-5,Demo Contact 107,contact107@company5.example.com,Marketing Qualified Lead#(lf)CT-108,CO-6,Demo Contact 108,contact108@company6.example.com,Sales Qualified Lead#(lf)CT-109,CO-7,Demo Contact 109,contact109@company7.example.com,Lead#(lf)CT-110,CO-8,Demo Contact 110,contact110@company8.example.com,Marketing Qualified Lead#(lf)CT-111,CO-9,Demo Contact 111,contact111@company9.example.com,Sales Qualified Lead#(lf)CT-112,CO-10,Demo Contact 112,contact112@company10.example.com,Lead#(lf)CT-113,CO-11,Demo Contact 113,contact113@company11.example.com,Marketing Qualified Lead#(lf)CT-114,CO-12,Demo Contact 114,contact114@company12.example.com,Sales Qualified Lead#(lf)CT-115,CO-13,Demo Contact 115,contact115@company13.example.com,Lead#(lf)CT-116,CO-14,Demo Contact 116,contact116@company14.example.com,Marketing Qualified Lead#(lf)CT-117,CO-15,Demo Contact 117,contact117@company15.example.com,Sales Qualified Lead#(lf)CT-118,CO-16,Demo Contact 118,contact118@company16.example.com,Lead#(lf)CT-119,CO-17,Demo Contact 119,contact119@company17.example.com,Marketing Qualified Lead#(lf)CT-120,CO-18,Demo Contact 120,contact120@company18.example.com,Sales Qualified Lead#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"contact_id\", type text}, {\"company_id\", type text}, {\"name\", type text}, {\"email\", type text}, {\"lifecycle\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dates",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dates",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"date,month#(lf)2026-11-01,2026-11#(lf)2026-11-02,2026-11#(lf)2026-11-03,2026-11#(lf)2026-11-04,2026-11#(lf)2026-11-05,2026-11#(lf)2026-11-06,2026-11#(lf)2026-11-07,2026-11#(lf)2026-11-08,2026-11#(lf)2026-11-09,2026-11#(lf)2026-11-10,2026-11#(lf)2026-11-11,2026-11#(lf)2026-11-12,2026-11#(lf)2026-11-13,2026-11#(lf)2026-11-14,2026-11#(lf)2026-11-15,2026-11#(lf)2026-11-16,2026-11#(lf)2026-11-17,2026-11#(lf)2026-11-18,2026-11#(lf)2026-11-19,2026-11#(lf)2026-11-20,2026-11#(lf)2026-11-21,2026-11#(lf)2026-11-22,2026-11#(lf)2026-11-23,2026-11#(lf)2026-11-24,2026-11#(lf)2026-11-25,2026-11#(lf)2026-11-26,2026-11#(lf)2026-11-27,2026-11#(lf)2026-11-28,2026-11#(lf)2026-11-29,2026-11#(lf)2026-11-30,2026-11#(lf)2026-12-01,2026-12#(lf)2026-12-02,2026-12#(lf)2026-12-03,2026-12#(lf)2026-12-04,2026-12#(lf)2026-12-05,2026-12#(lf)2026-12-06,2026-12#(lf)2026-12-07,2026-12#(lf)2026-12-08,2026-12#(lf)2026-12-09,2026-12#(lf)2026-12-10,2026-12#(lf)2026-12-11,2026-12#(lf)2026-12-12,2026-12#(lf)2026-12-13,2026-12#(lf)2026-12-14,2026-12#(lf)2026-12-15,2026-12#(lf)2026-12-16,2026-12#(lf)2026-12-17,2026-12#(lf)2026-12-18,2026-12#(lf)2026-12-19,2026-12#(lf)2026-12-20,2026-12#(lf)2026-12-21,2026-12#(lf)2026-12-22,2026-12#(lf)2026-12-23,2026-12#(lf)2026-12-24,2026-12#(lf)2026-12-25,2026-12#(lf)2026-12-26,2026-12#(lf)2026-12-27,2026-12#(lf)2026-12-28,2026-12#(lf)2026-12-29,2026-12#(lf)2026-12-30,2026-12#(lf)2026-12-31,2026-12#(lf)2027-01-01,2027-01#(lf)2027-01-02,2027-01#(lf)2027-01-03,2027-01#(lf)2027-01-04,2027-01#(lf)2027-01-05,2027-01#(lf)2027-01-06,2027-01#(lf)2027-01-07,2027-01#(lf)2027-01-08,2027-01#(lf)2027-01-09,2027-01#(lf)2027-01-10,2027-01#(lf)2027-01-11,2027-01#(lf)2027-01-12,2027-01#(lf)2027-01-13,2027-01#(lf)2027-01-14,2027-01#(lf)2027-01-15,2027-01#(lf)2027-01-16,2027-01#(lf)2027-01-17,2027-01#(lf)2027-01-18,2027-01#(lf)2027-01-19,2027-01#(lf)2027-01-20,2027-01#(lf)2027-01-21,2027-01#(lf)2027-01-22,2027-01#(lf)2027-01-23,2027-01#(lf)2027-01-24,2027-01#(lf)2027-01-25,2027-01#(lf)2027-01-26,2027-01#(lf)2027-01-27,2027-01#(lf)2027-01-28,2027-01#(lf)2027-01-29,2027-01#(lf)2027-01-30,2027-01#(lf)2027-01-31,2027-01#(lf)2027-02-01,2027-02#(lf)2027-02-02,2027-02#(lf)2027-02-03,2027-02#(lf)2027-02-04,2027-02#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"date\", type date}, {\"month\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Deals",
+        "columns": [
+          {
+            "name": "deal_id",
+            "dataType": "string",
+            "sourceColumn": "deal_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "company_id",
+            "dataType": "string",
+            "sourceColumn": "company_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contact_id",
+            "dataType": "string",
+            "sourceColumn": "contact_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_id",
+            "dataType": "int64",
+            "sourceColumn": "stage_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "amount",
+            "dataType": "double",
+            "sourceColumn": "amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "opened",
+            "dataType": "dateTime",
+            "sourceColumn": "opened",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "closed",
+            "dataType": "dateTime",
+            "sourceColumn": "closed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "outcome",
+            "dataType": "string",
+            "sourceColumn": "outcome",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Deals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"deal_id,company_id,contact_id,stage_id,amount,owner,opened,closed,outcome#(lf)OP-1,CO-1,CT-1,1,24000,Demo Sales,2026-11-01,,open#(lf)OP-2,CO-2,CT-3,2,36000,,2026-11-01,,open#(lf)OP-3,CO-3,CT-5,3,48000,Demo Sales,2026-11-01,,open#(lf)OP-4,CO-4,CT-7,6,60000,Demo Sales,2026-11-01,2026-12-01,won#(lf)OP-5,CO-5,CT-9,7,30000,Demo Sales,2026-11-01,2026-12-01,lost#(lf)OP-6,CO-6,CT-11,1,,Demo Sales,2026-11-01,,open#(lf)OP-7,CO-7,CT-19,1,66100,,,,open#(lf)OP-8,CO-8,CT-20,1,73400,,,,open#(lf)OP-9,CO-9,CT-21,1,80700,,,,open#(lf)OP-10,CO-10,CT-22,1,88000,,,,open#(lf)OP-11,CO-11,CT-23,1,95300,,,,open#(lf)OP-12,CO-12,CT-24,1,102600,,,,open#(lf)OP-13,CO-13,CT-25,1,109900,,,,open#(lf)OP-14,CO-14,CT-26,1,117200,,,,open#(lf)OP-15,CO-15,CT-27,2,124500,,,,open#(lf)OP-16,CO-16,CT-28,2,131800,,,,open#(lf)OP-17,CO-17,CT-29,2,,,,,open#(lf)OP-18,CO-18,CT-30,2,146400,,,,open#(lf)OP-19,CO-19,CT-31,2,153700,,,,open#(lf)OP-20,CO-20,CT-32,2,161000,,,,open#(lf)OP-21,CO-21,CT-33,2,168300,,,,open#(lf)OP-22,CO-22,CT-34,3,175600,,,,open#(lf)OP-23,CO-23,CT-35,3,182900,,,,open#(lf)OP-24,CO-24,CT-36,3,190200,,,,open#(lf)OP-25,CO-25,CT-37,3,17500,,,,open#(lf)OP-26,CO-26,CT-38,3,24800,,,,open#(lf)OP-27,CO-27,CT-39,3,32100,,,,open#(lf)OP-28,CO-28,CT-40,3,39400,,,,open#(lf)OP-29,CO-29,CT-41,4,46700,,,,open#(lf)OP-30,CO-30,CT-42,4,54000,,,,open#(lf)OP-31,CO-1,CT-1,4,61300,,,,open#(lf)OP-32,CO-2,CT-3,4,68600,,,,open#(lf)OP-33,CO-3,CT-5,4,75900,,,,open#(lf)OP-34,CO-4,CT-7,4,,,,,open#(lf)OP-35,CO-5,CT-9,5,90500,,,,open#(lf)OP-36,CO-6,CT-11,5,97800,,,,open#(lf)OP-37,CO-7,CT-19,5,105100,,,,open#(lf)OP-38,CO-8,CT-20,5,112400,,,,open#(lf)OP-39,CO-9,CT-21,6,119700,,,,won#(lf)OP-40,CO-10,CT-22,6,127000,,,,won#(lf)OP-41,CO-11,CT-23,6,134300,,,,won#(lf)OP-42,CO-12,CT-24,6,141600,,,,won#(lf)OP-43,CO-13,CT-25,6,148900,,,,won#(lf)OP-44,CO-14,CT-26,6,156200,,,,won#(lf)OP-45,CO-15,CT-27,6,163500,,,,won#(lf)OP-46,CO-16,CT-28,7,170800,,,,lost#(lf)OP-47,CO-17,CT-29,7,178100,,,,lost#(lf)OP-48,CO-18,CT-30,7,185400,,,,lost#(lf)OP-49,CO-19,CT-31,7,192700,,,,lost#(lf)OP-50,CO-20,CT-32,7,20000,,,,lost#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"deal_id\", type text}, {\"company_id\", type text}, {\"contact_id\", type text}, {\"stage_id\", Int64.Type}, {\"amount\", type number}, {\"owner\", type text}, {\"opened\", type date}, {\"closed\", type date}, {\"outcome\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Contacts",
+            "expression": "DISTINCTCOUNT(Contacts[contact_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Deals",
+            "expression": "DISTINCTCOUNT(Deals[deal_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Won",
+            "expression": "CALCULATE([Deals], Deals[outcome] = \"won\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Lost",
+            "expression": "CALCULATE([Deals], Deals[outcome] = \"lost\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Win Rate",
+            "expression": "DIVIDE([Won], [Won] + [Lost])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Open Pipeline",
+            "expression": "CALCULATE(SUM(Deals[amount]), Deals[outcome] = \"open\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Contracted Value",
+            "expression": "CALCULATE(SUM(Deals[amount]), Deals[outcome] = \"won\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Reached",
+            "expression": "CALCULATE(DISTINCTCOUNT(Events[contact_id]), Events[type] = \"outreach\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Replies",
+            "expression": "CALCULATE(DISTINCTCOUNT(Events[contact_id]), Events[type] = \"reply\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Reply Rate",
+            "expression": "DIVIDE([Replies], [Reached])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Meetings Booked",
+            "expression": "DISTINCTCOUNT(Meetings[meeting_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Meetings Held",
+            "expression": "CALCULATE(DISTINCTCOUNT(Meetings[meeting_id]), Meetings[state] = \"held\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing Amounts",
+            "expression": "COUNTROWS(FILTER(Deals, ISBLANK(Deals[amount])))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing Owners",
+            "expression": "COUNTROWS(FILTER(Deals, ISBLANK(Deals[owner]) || Deals[owner] = \"\"))",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Events",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contact_id",
+            "dataType": "string",
+            "sourceColumn": "contact_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Events",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"id,contact_id,channel,type,date#(lf)ACT-1,CT-1,Email,outreach,2026-11-01#(lf)REPLY-1,CT-1,Email,reply,2026-11-02#(lf)ACT-2,CT-2,LinkedIn,outreach,2026-11-02#(lf)ACT-3,CT-3,WhatsApp,outreach,2026-11-03#(lf)REPLY-3,CT-3,WhatsApp,reply,2026-11-04#(lf)ACT-4,CT-4,Email,outreach,2026-11-04#(lf)ACT-5,CT-5,LinkedIn,outreach,2026-11-05#(lf)ACT-6,CT-6,WhatsApp,outreach,2026-11-06#(lf)ACT-7,CT-7,Email,outreach,2026-11-07#(lf)ACT-8,CT-8,LinkedIn,outreach,2026-11-08#(lf)REPLY-8,CT-8,LinkedIn,reply,2026-11-09#(lf)ACT-9,CT-9,WhatsApp,outreach,2026-11-09#(lf)ACT-10,CT-10,Email,outreach,2026-11-10#(lf)REPLY-10,CT-10,Email,reply,2026-11-11#(lf)ACT-11,CT-11,LinkedIn,outreach,2026-11-11#(lf)ACT-12,CT-12,WhatsApp,outreach,2026-11-12#(lf)ACT-13,CT-13,Email,outreach,2026-11-13#(lf)REPLY-13,CT-13,Email,reply,2026-11-14#(lf)ACT-14,CT-14,LinkedIn,outreach,2026-11-14#(lf)ACT-15,CT-15,WhatsApp,outreach,2026-11-15#(lf)REPLY-15,CT-15,WhatsApp,reply,2026-11-16#(lf)ACT-16,CT-16,Email,outreach,2026-11-16#(lf)ACT-17,CT-17,LinkedIn,outreach,2026-11-17#(lf)ACT-18,CT-18,WhatsApp,outreach,2026-11-18#(lf)ACT-19,CT-19,Email,outreach,2026-11-19#(lf)ACT-20,CT-20,LinkedIn,outreach,2026-11-20#(lf)REPLY-20,CT-20,LinkedIn,reply,2026-11-21#(lf)ACT-21,CT-21,WhatsApp,outreach,2026-11-21#(lf)ACT-22,CT-22,Email,outreach,2026-11-22#(lf)REPLY-22,CT-22,Email,reply,2026-11-23#(lf)ACT-23,CT-23,LinkedIn,outreach,2026-11-01#(lf)ACT-24,CT-24,WhatsApp,outreach,2026-11-02#(lf)ACT-25,CT-25,Email,outreach,2026-11-03#(lf)REPLY-25,CT-25,Email,reply,2026-11-04#(lf)ACT-26,CT-26,LinkedIn,outreach,2026-11-04#(lf)ACT-27,CT-27,WhatsApp,outreach,2026-11-05#(lf)REPLY-27,CT-27,WhatsApp,reply,2026-11-06#(lf)ACT-28,CT-28,Email,outreach,2026-11-06#(lf)ACT-29,CT-29,LinkedIn,outreach,2026-11-07#(lf)ACT-30,CT-30,WhatsApp,outreach,2026-11-08#(lf)ACT-31,CT-31,Email,outreach,2026-11-09#(lf)ACT-32,CT-32,LinkedIn,outreach,2026-11-10#(lf)REPLY-32,CT-32,LinkedIn,reply,2026-11-11#(lf)ACT-33,CT-33,WhatsApp,outreach,2026-11-11#(lf)ACT-34,CT-34,Email,outreach,2026-11-12#(lf)REPLY-34,CT-34,Email,reply,2026-11-13#(lf)ACT-35,CT-35,LinkedIn,outreach,2026-11-13#(lf)ACT-36,CT-36,WhatsApp,outreach,2026-11-14#(lf)ACT-37,CT-37,Email,outreach,2026-11-15#(lf)REPLY-37,CT-37,Email,reply,2026-11-16#(lf)ACT-38,CT-38,LinkedIn,outreach,2026-11-16#(lf)ACT-39,CT-39,WhatsApp,outreach,2026-11-17#(lf)REPLY-39,CT-39,WhatsApp,reply,2026-11-18#(lf)ACT-40,CT-40,Email,outreach,2026-11-18#(lf)ACT-41,CT-41,LinkedIn,outreach,2026-11-19#(lf)ACT-42,CT-42,WhatsApp,outreach,2026-11-20#(lf)ACT-43,CT-43,Email,outreach,2026-11-21#(lf)ACT-44,CT-44,LinkedIn,outreach,2026-11-22#(lf)REPLY-44,CT-44,LinkedIn,reply,2026-11-23#(lf)ACT-45,CT-45,WhatsApp,outreach,2026-11-01#(lf)ACT-46,CT-46,Email,outreach,2026-11-02#(lf)REPLY-46,CT-46,Email,reply,2026-11-03#(lf)ACT-47,CT-47,LinkedIn,outreach,2026-11-03#(lf)ACT-48,CT-48,WhatsApp,outreach,2026-11-04#(lf)ACT-49,CT-49,Email,outreach,2026-11-05#(lf)REPLY-49,CT-49,Email,reply,2026-11-06#(lf)ACT-50,CT-50,LinkedIn,outreach,2026-11-06#(lf)ACT-51,CT-51,WhatsApp,outreach,2026-11-07#(lf)REPLY-51,CT-51,WhatsApp,reply,2026-11-08#(lf)ACT-52,CT-52,Email,outreach,2026-11-08#(lf)ACT-53,CT-53,LinkedIn,outreach,2026-11-09#(lf)ACT-54,CT-54,WhatsApp,outreach,2026-11-10#(lf)ACT-55,CT-55,Email,outreach,2026-11-11#(lf)ACT-56,CT-56,LinkedIn,outreach,2026-11-12#(lf)REPLY-56,CT-56,LinkedIn,reply,2026-11-13#(lf)ACT-57,CT-57,WhatsApp,outreach,2026-11-13#(lf)ACT-58,CT-58,Email,outreach,2026-11-14#(lf)REPLY-58,CT-58,Email,reply,2026-11-15#(lf)ACT-59,CT-59,LinkedIn,outreach,2026-11-15#(lf)ACT-60,CT-60,WhatsApp,outreach,2026-11-16#(lf)ACT-61,CT-61,Email,outreach,2026-11-17#(lf)REPLY-61,CT-61,Email,reply,2026-11-18#(lf)ACT-62,CT-62,LinkedIn,outreach,2026-11-18#(lf)ACT-63,CT-63,WhatsApp,outreach,2026-11-19#(lf)REPLY-63,CT-63,WhatsApp,reply,2026-11-20#(lf)ACT-64,CT-64,Email,outreach,2026-11-20#(lf)ACT-65,CT-65,LinkedIn,outreach,2026-11-21#(lf)ACT-66,CT-66,WhatsApp,outreach,2026-11-22#(lf)ACT-67,CT-67,Email,outreach,2026-11-01#(lf)ACT-68,CT-68,LinkedIn,outreach,2026-11-02#(lf)REPLY-68,CT-68,LinkedIn,reply,2026-11-03#(lf)ACT-69,CT-69,WhatsApp,outreach,2026-11-03#(lf)ACT-70,CT-70,Email,outreach,2026-11-04#(lf)REPLY-70,CT-70,Email,reply,2026-11-05#(lf)ACT-71,CT-71,LinkedIn,outreach,2026-11-05#(lf)ACT-72,CT-72,WhatsApp,outreach,2026-11-06#(lf)ACT-73,CT-73,Email,outreach,2026-11-07#(lf)REPLY-73,CT-73,Email,reply,2026-11-08#(lf)ACT-74,CT-74,LinkedIn,outreach,2026-11-08#(lf)ACT-75,CT-75,WhatsApp,outreach,2026-11-09#(lf)REPLY-75,CT-75,WhatsApp,reply,2026-11-10#(lf)ACT-76,CT-76,Email,outreach,2026-11-10#(lf)ACT-77,CT-77,LinkedIn,outreach,2026-11-11#(lf)ACT-78,CT-78,WhatsApp,outreach,2026-11-12#(lf)ACT-79,CT-79,Email,outreach,2026-11-13#(lf)ACT-80,CT-80,LinkedIn,outreach,2026-11-14#(lf)REPLY-80,CT-80,LinkedIn,reply,2026-11-15#(lf)ACT-81,CT-81,WhatsApp,outreach,2026-11-15#(lf)ACT-82,CT-82,Email,outreach,2026-11-16#(lf)REPLY-82,CT-82,Email,reply,2026-11-17#(lf)ACT-83,CT-83,LinkedIn,outreach,2026-11-17#(lf)ACT-84,CT-84,WhatsApp,outreach,2026-11-18#(lf)ACT-85,CT-85,Email,outreach,2026-11-19#(lf)REPLY-85,CT-85,Email,reply,2026-11-20#(lf)ACT-86,CT-86,LinkedIn,outreach,2026-11-20#(lf)ACT-87,CT-87,WhatsApp,outreach,2026-11-21#(lf)REPLY-87,CT-87,WhatsApp,reply,2026-11-22#(lf)ACT-88,CT-88,Email,outreach,2026-11-22#(lf)ACT-89,CT-89,LinkedIn,outreach,2026-11-01#(lf)ACT-90,CT-90,WhatsApp,outreach,2026-11-02#(lf)ACT-91,CT-91,Email,outreach,2026-11-03#(lf)ACT-92,CT-92,LinkedIn,outreach,2026-11-04#(lf)REPLY-92,CT-92,LinkedIn,reply,2026-11-05#(lf)ACT-93,CT-93,WhatsApp,outreach,2026-11-05#(lf)ACT-94,CT-94,Email,outreach,2026-11-06#(lf)REPLY-94,CT-94,Email,reply,2026-11-07#(lf)ACT-95,CT-95,LinkedIn,outreach,2026-11-07#(lf)ACT-96,CT-96,WhatsApp,outreach,2026-11-08#(lf)ACT-97,CT-97,Email,outreach,2026-11-09#(lf)REPLY-97,CT-97,Email,reply,2026-11-10#(lf)ACT-98,CT-98,LinkedIn,outreach,2026-11-10#(lf)ACT-99,CT-99,WhatsApp,outreach,2026-11-11#(lf)REPLY-99,CT-99,WhatsApp,reply,2026-11-12#(lf)ACT-100,CT-100,Email,outreach,2026-11-12#(lf)ACT-101,CT-101,LinkedIn,outreach,2026-11-13#(lf)ACT-102,CT-102,WhatsApp,outreach,2026-11-14#(lf)ACT-103,CT-103,Email,outreach,2026-11-15#(lf)ACT-104,CT-104,LinkedIn,outreach,2026-11-16#(lf)REPLY-104,CT-104,LinkedIn,reply,2026-11-17#(lf)ACT-105,CT-105,WhatsApp,outreach,2026-11-17#(lf)ACT-106,CT-106,Email,outreach,2026-11-18#(lf)REPLY-106,CT-106,Email,reply,2026-11-19#(lf)ACT-107,CT-107,LinkedIn,outreach,2026-11-19#(lf)ACT-108,CT-108,WhatsApp,outreach,2026-11-20#(lf)ACT-109,CT-109,Email,outreach,2026-11-21#(lf)REPLY-109,CT-109,Email,reply,2026-11-22#(lf)ACT-110,CT-110,LinkedIn,outreach,2026-11-22#(lf)ACT-111,CT-111,WhatsApp,outreach,2026-11-01#(lf)REPLY-111,CT-111,WhatsApp,reply,2026-11-02#(lf)ACT-112,CT-112,Email,outreach,2026-11-02#(lf)ACT-113,CT-113,LinkedIn,outreach,2026-11-03#(lf)ACT-114,CT-114,WhatsApp,outreach,2026-11-04#(lf)ACT-115,CT-115,Email,outreach,2026-11-05#(lf)ACT-116,CT-116,LinkedIn,outreach,2026-11-06#(lf)REPLY-116,CT-116,LinkedIn,reply,2026-11-07#(lf)ACT-117,CT-117,WhatsApp,outreach,2026-11-07#(lf)ACT-118,CT-118,Email,outreach,2026-11-08#(lf)REPLY-118,CT-118,Email,reply,2026-11-09#(lf)ACT-119,CT-119,LinkedIn,outreach,2026-11-09#(lf)ACT-120,CT-120,WhatsApp,outreach,2026-11-10#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"id\", type text}, {\"contact_id\", type text}, {\"channel\", type text}, {\"type\", type text}, {\"date\", type date}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Meetings",
+        "columns": [
+          {
+            "name": "meeting_id",
+            "dataType": "string",
+            "sourceColumn": "meeting_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contact_id",
+            "dataType": "string",
+            "sourceColumn": "contact_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "booked_date",
+            "dataType": "dateTime",
+            "sourceColumn": "booked_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "held_date",
+            "dataType": "dateTime",
+            "sourceColumn": "held_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Meetings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"meeting_id,contact_id,booked_date,held_date,state#(lf)MTG-1,CT-1,2026-11-03,2026-11-05,held#(lf)MTG-2,CT-2,2026-11-04,2026-11-06,held#(lf)MTG-3,CT-3,2026-11-05,2026-11-07,held#(lf)MTG-4,CT-4,2026-11-06,2026-11-08,held#(lf)MTG-5,CT-5,2026-11-07,2026-11-09,held#(lf)MTG-6,CT-6,2026-11-08,2026-11-10,held#(lf)MTG-7,CT-7,2026-11-09,2026-11-11,held#(lf)MTG-8,CT-8,2026-11-10,2026-11-12,held#(lf)MTG-9,CT-9,2026-11-11,2026-11-13,held#(lf)MTG-10,CT-10,2026-11-12,2026-11-14,held#(lf)MTG-11,CT-11,2026-11-13,2026-11-15,held#(lf)MTG-12,CT-12,2026-11-14,2026-11-16,held#(lf)MTG-13,CT-13,2026-11-15,2026-11-17,held#(lf)MTG-14,CT-14,2026-11-16,2026-11-18,held#(lf)MTG-15,CT-15,2026-11-17,2026-11-19,held#(lf)MTG-16,CT-16,2026-11-18,2026-11-20,held#(lf)MTG-17,CT-17,2026-11-19,2026-11-21,held#(lf)MTG-18,CT-18,2026-11-20,2026-11-22,held#(lf)MTG-19,CT-19,2026-11-21,,scheduled#(lf)MTG-20,CT-20,2026-11-22,,scheduled#(lf)MTG-21,CT-21,2026-11-23,,scheduled#(lf)MTG-22,CT-22,2026-11-24,,scheduled#(lf)MTG-23,CT-23,2026-11-03,,scheduled#(lf)MTG-24,CT-24,2026-11-04,,scheduled#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"meeting_id\", type text}, {\"contact_id\", type text}, {\"booked_date\", type date}, {\"held_date\", type date}, {\"state\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stages",
+        "columns": [
+          {
+            "name": "stage_id",
+            "dataType": "int64",
+            "sourceColumn": "stage_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage",
+            "dataType": "string",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sort",
+            "dataType": "int64",
+            "sourceColumn": "sort",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stages",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"stage_id,stage,sort#(lf)1,Appointment scheduled,1#(lf)2,Qualified to buy,2#(lf)3,Presentation scheduled,3#(lf)4,Decision maker bought-in,4#(lf)5,Contract sent,5#(lf)6,Closed won,6#(lf)7,Closed lost,7#(lf)\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyToNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyToNull, {{\"stage_id\", Int64.Type}, {\"stage\", type text}, {\"sort\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Contacts_Companies",
+        "fromTable": "Contacts",
+        "fromColumn": "company_id",
+        "toTable": "Companies",
+        "toColumn": "company_id",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "Deals_Companies",
+        "fromTable": "Deals",
+        "fromColumn": "company_id",
+        "toTable": "Companies",
+        "toColumn": "company_id",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "Deals_Stages",
+        "fromTable": "Deals",
+        "fromColumn": "stage_id",
+        "toTable": "Stages",
+        "toColumn": "stage_id",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "Events_Contacts",
+        "fromTable": "Events",
+        "fromColumn": "contact_id",
+        "toTable": "Contacts",
+        "toColumn": "contact_id",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "Meetings_Contacts",
+        "fromTable": "Meetings",
+        "fromColumn": "contact_id",
+        "toTable": "Contacts",
+        "toColumn": "contact_id",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "Events_Dates",
+        "fromTable": "Events",
+        "fromColumn": "date",
+        "toTable": "Dates",
+        "toColumn": "date",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "SyntheticDataOnly",
+        "value": "true"
+      }
+    ]
+  }
+}

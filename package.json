@@ -5,7 +5,8 @@
   "description": "Independent commercial workflow and analytics portfolio using synthetic data only",
   "scripts": {
     "start": "node scripts/serve.cjs",
-    "test": "node tests/sales-model.test.cjs && node tests/public-files.test.cjs && node tests/operations.test.cjs && node tests/reporting-data.test.cjs"
+    "test": "node tests/sales-model.test.cjs && node tests/public-files.test.cjs && node tests/operations.test.cjs && node tests/reporting-data.test.cjs && node tests/intelligence.test.cjs",
+    "test:python": "python -m unittest discover -s projects/commercial-intelligence/tests -v"
   },
   "engines": {
     "node": ">=20"

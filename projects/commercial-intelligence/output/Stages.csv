@@ -1,0 +1,8 @@
+stage_id,stage,sort
+1,Appointment scheduled,1
+2,Qualified to buy,2
+3,Presentation scheduled,3
+4,Decision maker bought-in,4
+5,Contract sent,5
+6,Closed won,6
+7,Closed lost,7
