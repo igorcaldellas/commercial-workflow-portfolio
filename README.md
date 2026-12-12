@@ -14,6 +14,12 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 Python e o fluxo n8n foram executados localmente com sucesso, inclusive em reexecução. O relatório foi aberto e atualizado no Power BI Desktop: três páginas, 15 visuais e indicadores conferidos. A prévia no navegador é HTML, não Power BI incorporado. Nenhuma conta comercial ou envio é utilizado.
 
+### Preparação eficiente, modelos locais e manutenção
+
+O laboratório agora demonstra triagem determinística em Python: reaproveitamento de análises fictícias válidas, revisão de alterações e preservação de pausas. O fluxo manual n8n recebe o resumo e confere seus controles. Um piloto Ollama é opcional e fica desligado por padrão; Humanizer orienta redação fiel aos fatos e práticas selecionadas do Superpowers orientam a manutenção. Não há chamadas de modelo pelo site ou pela rotina n8n.
+
+[Implementação, exemplos e limites](projects/commercial-intelligence/AI-EFFICIENCY.md) · [Práticas de manutenção](MAINTENANCE.md). As mudanças estão no código público; a hospedagem principal tem publicação separada.
+
 ### Laboratório integrado de operações comerciais
 
 Abra **Commercial Operations Lab** na página inicial. CRM, indicadores, qualidade e critérios de avanço usam a mesma base sintética: seis empresas, doze contatos e seis oportunidades. Registre uma resposta, simule uma reunião e confira a atualização do dashboard. Os CSVs reproduzíveis permitem montar o mesmo cenário no HubSpot pessoal, sem expor o acesso ao CRM.
@@ -116,3 +122,5 @@ Foi incluído um workflow do GitHub Pages que publica **somente `dist/`**, após
 Concepção do processo e direção do portfólio: Igor Caldellas. Implementação da demonstração realizada com assistência de IA. Este repositório apresenta raciocínio comercial, analytics e automação aplicada; não afirma que o autor escreveu manualmente cada linha de código.
 
 Nenhuma licença de código aberto foi selecionada nesta preparação. A publicação do repositório, por si só, não concede uma licença ampla de reutilização. A escolha de licença pode ser feita pelo autor antes da publicação.
+
+As adaptações selecionadas de Humanizer e Superpowers preservam seus avisos MIT em `projects/commercial-intelligence/references/`. Isso não altera a situação de licença dos demais arquivos deste portfólio.

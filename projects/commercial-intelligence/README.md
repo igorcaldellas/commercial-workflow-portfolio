@@ -97,3 +97,8 @@ The production process remains unchanged. A future adapter can consume authorize
 - [Manual Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger/)
 - [Power BI projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
 - [Power BI project report definition](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report)
+
+
+## Efficient preparation and optional local AI
+
+[AI-EFFICIENCY.md](AI-EFFICIENCY.md) adds a reproducible review-reuse fixture to the same 120-contact cohort. Python preserves pauses and exposes changed, incomplete and duplicate records. The manual n8n result includes its reconciled report without calling a model. An optional Ollama experiment uses 48 fictional messages; it is disabled by default and has no operational approval. Humanizer writing guidance and selected Superpowers maintenance practices are documented separately. These changes do not claim measured credit savings, a production incremental CRM sync or a new n8n editor validation.

@@ -46,7 +46,7 @@
         300
       ],
       "parameters": {
-        "jsCode": "const r = $input.first().json;\nif (!r.ok || r.metrics.synthetic !== true || r.metrics.messages_sent !== 0 || r.metrics.external_requests !== 0 || r.metrics.llm_calls !== 0) throw new Error(\"Synthetic safety gate failed\");\nreturn [{json:{status:\"ready\",metrics:r.metrics,next_step:\"Open the Power BI project; refresh is manual. No messages sent.\"}}];"
+        "jsCode": "const r = $input.first().json;\nconst e = r.efficiency;\nif (!r.ok || r.metrics.synthetic !== true || r.metrics.messages_sent !== 0 || r.metrics.external_requests !== 0 || r.metrics.llm_calls !== 0) throw new Error(\"Synthetic safety gate failed\");\nif (!e || e.synthetic !== true || e.may_send !== false || e.approvals_are_fixtures !== true || e.messages_sent !== 0 || e.llm_calls !== 0 || e.external_requests !== 0) throw new Error(\"Efficiency safety gate failed\");\nconst counts = Object.values(e.counts);\nif (counts.length !== 3 || counts.some(n => !Number.isInteger(n) || n < 0) || counts.reduce((a,b) => a+b,0) !== e.input_rows) throw new Error(\"Efficiency reconciliation gate failed\");\nreturn [{json:{status:\"ready\",metrics:r.metrics,efficiency:e,next_step:\"Review exceptions. Power BI refresh is manual. No model or messaging action was triggered.\"}}];"
       }
     }
   ],

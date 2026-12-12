@@ -28,6 +28,8 @@ class AdapterTests(unittest.TestCase):
         self.assertTrue(data['ok']);self.assertTrue(data['metrics']['synthetic'])
         self.assertEqual(data['metrics']['messages_sent'],0)
         self.assertEqual(data['metrics']['deals'],50)
+        self.assertEqual(data['efficiency']['counts']['review'],4)
+        self.assertFalse(data['efficiency']['may_send'])
     def test_disallows_arbitrary_input_and_browser_origins(self):
         for payload,origin,expected in [({'dataset':'live'},None,400),({'dataset':'synthetic-v1'},'https://example.com',403),({'dataset':'synthetic-v1','path':'anything'},None,400)]:
             with self.assertRaises(HTTPError) as error:self.request(payload,origin)

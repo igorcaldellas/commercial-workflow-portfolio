@@ -7,9 +7,13 @@ assert.equal(w.nodes.some(n=>n.credentials),false);
 assert.equal(w.connections['Run manually'].main[0][0].node,'Run local Python ETL');
 assert.equal(w.connections['Run local Python ETL'].main[0][0].node,'Check safety and report');
 const metrics=JSON.parse(fs.readFileSync(root+'/output/metrics.json','utf8'));
+const efficiency=JSON.parse(fs.readFileSync(root+'/output/efficiency.json','utf8'));
 const code=new Function('$input',w.nodes[2].parameters.jsCode);
-assert.equal(code({first:()=>({json:{ok:true,metrics}})})[0].json.status,'ready');
+assert.equal(code({first:()=>({json:{ok:true,metrics,efficiency}})})[0].json.status,'ready');
 assert.throws(()=>code({first:()=>({json:{ok:true,metrics:{...metrics,messages_sent:1}}})}),/gate/);
+assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency:{...efficiency,may_send:true}}})}),/gate/);
+assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency:{...efficiency,input_rows:999}}})}),/gate/);
+assert.deepEqual(efficiency.counts,{review:4,preserve_pause:1,reuse_demo_review:116});
 const model=JSON.parse(fs.readFileSync(root+'/powerbi/CommercialIntelligence.SemanticModel/model.bim','utf8')).model;
 assert.equal(model.tables.length,7);assert.equal(model.relationships.length,6);
 for(const r of model.relationships){for(const [t,c] of [[r.fromTable,r.fromColumn],[r.toTable,r.toColumn]])assert.ok(model.tables.find(x=>x.name===t).columns.some(x=>x.name===c));}

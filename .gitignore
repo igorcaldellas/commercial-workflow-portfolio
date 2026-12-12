@@ -12,3 +12,5 @@ __pycache__/
 **/.pbi/
 **/benchmark-local.json
 .openai/
+
+model-experiment*/

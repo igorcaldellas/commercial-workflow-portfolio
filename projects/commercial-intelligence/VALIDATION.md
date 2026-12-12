@@ -22,3 +22,8 @@ The three-node manual workflow executed the loopback Python ETL and safety gate.
 ## Limits
 
 This is a local learning and portfolio demonstration, not a production commercial deployment. No messages were sent. No paid tool/API credits were used by the pipeline; this does not mean the development session consumed no Codex allowance. Installing tools does not replace supervised practical experience.
+
+
+## Efficiency and optional model update — 2026-12-12
+
+The added Python review-reuse fixture and updated local HTTP response have automated behavioral tests. The exported n8n gate is exercised as JavaScript, including outbound and reconciliation failures. The graph remains manual and inactive; the changed export was not re-imported into the n8n editor in this update. Model integration tests use a mock transport: no accuracy, real-model execution or production approval is claimed for this public adapter. Existing Power BI validation above is historical; no PBIP change is required for the review-reuse example.

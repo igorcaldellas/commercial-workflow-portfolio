@@ -12,5 +12,7 @@
   const channels=['Email','LinkedIn','WhatsApp'].map(channel=>{const e=events.filter(e=>e.channel===channel),reach=new Set(e.filter(x=>x.type==='outreach').map(x=>x.contact_id)).size,reply=new Set(e.filter(x=>x.type==='reply').map(x=>x.contact_id)).size;return{name:channel,value:reach,note:`${reply} respostas · taxa ${reach?pct(reply/reach):'—'}`};});bars('channel-chart',channels,Math.max(1,...channels.map(r=>r.value)));
   document.getElementById('quality-text').textContent=`Neste segmento: ${deals.filter(d=>d.amount===null).length} valores desconhecidos e ${deals.filter(d=>!d.owner).length} responsáveis ausentes. Na carga completa, 1 evento duplicado e 1 evento sem contato foram rejeitados.`;
  }
+ const efficiency=data.efficiency, efficiencyRoot=document.getElementById('efficiency-metrics');
+ if(efficiency&&efficiencyRoot){for(const[label,value,note]of [['Revisões fictícias reutilizáveis',efficiency.counts.reuse_demo_review,'Mesmo contexto, evidência e validade'],['Linhas para revisão',efficiency.counts.review,'Alteração, vínculo ausente e ID duplicado'],['Pausa preservada',efficiency.counts.preserve_pause,'Nenhuma liberação automática']]){const card=document.createElement('div');card.className='metric';addText(card,'span',label);addText(card,'b',fmt(value));addText(card,'small',note);efficiencyRoot.append(card);}}
  select.addEventListener('change',render);render();
 })();

@@ -80,3 +80,8 @@ Para implementação real, seriam necessários autenticação, permissões, cons
 | Assinatura, faturamento ou gestão de entrega | Etapas explicadas; não executadas |
 
 Os dois cenários demonstrativos (CRM e dashboard trimestral) são independentes. Uma alteração em um deles não se propaga ao outro.
+
+
+## Preparação eficiente e IA local opcional
+
+Python compara contexto e validade de revisões explicitamente fictícias da mesma coorte. n8n chama somente o adaptador determinístico e recebe contagens/exceções; não chama o modelo local. Ollama é um experimento separado, voluntário e sem aprovação operacional. Humanizer contribui regras de redação e Superpowers práticas proporcionais de manutenção. Os contratos e limites estão em [AI-EFFICIENCY.md](projects/commercial-intelligence/AI-EFFICIENCY.md). O site mostra resultados demonstrativos, sem executar APIs ou inferência no navegador.
