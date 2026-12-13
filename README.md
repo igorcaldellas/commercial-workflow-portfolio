@@ -8,6 +8,8 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 ## O que explorar
 
+- [Integrações e formação aplicada](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/applied): case HubSpot, simulação fictícia de recuperação e estudos associados a entregas. [Escopo e limites](projects/commercial-intelligence/APPLIED-LEARNING.md).
+
 ### Python, n8n e Power BI — Commercial Intelligence Lab
 
 [Explore a prévia analítica](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/intelligence.html) e o [projeto reproduzível](projects/commercial-intelligence/README.md). A base fictícia existente de 30 empresas, 120 contatos e 50 oportunidades alimenta um pipeline Python sem dependências, um adaptador HTTP local para fluxo manual n8n e um projeto Power BI PBIP com Power Query, 14 medidas DAX e três páginas.
