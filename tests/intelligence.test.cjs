@@ -23,4 +23,11 @@ for(const table of model.tables){assert.equal(table.partitions[0].source.type,'m
 const forbidden=/krelixir|\bKRE\b|equifax|fortbras|supabase|ghp_[\w]+|sk-proj-|pat-na1-|C:\\Users\\|"credentials"/i;
 function walk(p){for(const entry of fs.readdirSync(p,{withFileTypes:true})){if(entry.name==='__pycache__'||entry.name.endsWith('.sqlite'))continue;const file=path.join(p,entry.name);if(entry.isDirectory())walk(file);else {assert.ok(!/\.env|\.dpapi|\.log$/.test(entry.name));assert.equal(forbidden.test(fs.readFileSync(file,'utf8')),false,`Private marker in ${file}`);}}}
 walk(root);
+const errorWorkflow=JSON.parse(fs.readFileSync(root+'/n8n/safe-error-handler.json','utf8'));
+assert.equal(errorWorkflow.active,false);
+assert.equal(errorWorkflow.nodes[0].type,'n8n-nodes-base.errorTrigger');
+const errorCode=new Function('$input',errorWorkflow.nodes[1].parameters.jsCode);
+const safe=errorCode({first:()=>({json:{workflow:{id:'fictional-workflow'},execution:{id:'fictional-execution',error:{message:'private fictional error body'}}}})})[0].json;
+assert.equal(safe.execution_id,'fictional-execution');assert.equal(safe.retry_automatically,false);
+assert.equal(safe.messages_sent,0);assert.equal(JSON.stringify(safe).includes('private fictional error body'),false);
 console.log('PASS: n8n graph and safety code, BI references and measures, synthetic public project scan');

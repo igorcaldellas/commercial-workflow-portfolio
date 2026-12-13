@@ -1,0 +1,11 @@
+{
+  "name": "Learning lab — safe error metadata",
+  "active": false,
+  "nodes": [
+    {"id":"error-entry","name":"Workflow error","type":"n8n-nodes-base.errorTrigger","typeVersion":1,"position":[0,0],"parameters":{}},
+    {"id":"metadata-only","name":"Keep safe metadata","type":"n8n-nodes-base.code","typeVersion":2,"position":[260,0],"parameters":{"jsCode":"const data = $input.first().json; const safeId = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(value) ? value : null; return [{json:{workflow_id:safeId(data.workflow?.id),execution_id:safeId(data.execution?.id == null ? null : String(data.execution.id)),state:'needs_review',next_step:'Inspect the private execution and reconcile the destination before repeating any mutation',retry_automatically:false,messages_sent:0,llm_calls:0}}];"}}
+  ],
+  "connections":{"Workflow error":{"main":[[{"node":"Keep safe metadata","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},
+  "pinData":{}
+}

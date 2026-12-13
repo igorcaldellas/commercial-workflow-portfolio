@@ -8,6 +8,8 @@ The portfolio links recent study to observable work, without claiming that cours
 
 ## Browser-only recovery scenario
 
+For executable response planning, field ownership, bounded retries, quality indicators and an inactive n8n error-handler template, see [Operational quality](OPERATIONAL-QUALITY.md). These offline examples complement the browser scenario without accessing business accounts.
+
 `dist/applied.html` and `dist/reliability.js` provide a separate fictional interaction:
 
 1. Register a synthetic event, then repeat it: one record remains.

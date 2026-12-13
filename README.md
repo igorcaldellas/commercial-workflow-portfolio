@@ -8,6 +8,8 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 ## O que explorar
 
+- [Qualidade operacional com Python e n8n](projects/commercial-intelligence/OPERATIONAL-QUALITY.md): preparo de respostas, governança de campos, retentativas limitadas e indicadores com exemplos executáveis inteiramente fictícios.
+
 - [Integrações e formação aplicada](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/applied): case HubSpot, simulação fictícia de recuperação e estudos associados a entregas. [Escopo e limites](projects/commercial-intelligence/APPLIED-LEARNING.md).
 
 ### Python, n8n e Power BI — Commercial Intelligence Lab
