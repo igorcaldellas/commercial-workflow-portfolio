@@ -4,6 +4,8 @@ These teaching examples extend the existing fictional analytics and review-reuse
 
 ## Run locally
 
+The [structured session guide](SESSION-WORKFLOW.md) adds executable intake, compact packet reuse, grouped exceptions and per-execution effort measurement. The existing local adapter now includes its fictional summary in the manual n8n response. It accepts the same fixed dataset selector, with no new endpoint or arbitrary-input capability.
+
 ```sh
 python projects/commercial-intelligence/operational_quality.py
 python -m unittest discover -s projects/commercial-intelligence/tests -v
@@ -22,7 +24,9 @@ The example prints a five-minute interval between a fictional capture and its su
 
 ## n8n setup and limits
 
-The error workflow is an inactive, credential-free template. Import it into an isolated learning instance and select it as the Error Workflow of a separate synthetic test workflow. Trigger a controlled error in that test workflow and inspect the handler execution. This repository does not import, enable or attach it automatically. Code-node tests do not prove the actual Error Trigger fired. The existing manual ETL workflow remains unchanged.
+The error workflow is an inactive, credential-free template. Import it into an isolated learning instance and select it as the Error Workflow of a separate synthetic test workflow. Trigger a controlled error in that test workflow and inspect the handler execution. This repository does not import, enable or attach it automatically. Code-node tests do not prove the actual Error Trigger fired. The manual ETL trigger and loopback endpoint are unchanged; its updated safety gate also checks fictional session coverage.
+
+`n8n/safe-error-probe.json` provides an inactive webhook-to-Stop-And-Error exercise. In a loopback-only test instance, bind it to the imported handler, deliberately publish the probe, read its actual production URL from the editor, and send one empty fictional request. Confirm a failed probe execution and a successful handler execution, then unpublish the probe. Do not use manual execution alone as proof of Error Trigger behavior. No live instance IDs, bindings or execution logs are distributed with this project.
 
 An original error can still appear in n8n's own execution history. The allowlist limits this handler's output, not all upstream logs. Use fictional inputs and the instance's normal access and retention controls.
 

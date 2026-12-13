@@ -1,0 +1,11 @@
+{
+  "data_scope": "fictional",
+  "session_id": "fictional-session-01",
+  "captured_at": "2026-12-13T12:00:00Z",
+  "rule_version": "demo-rule-1",
+  "events": [
+    {"id":"fictional-event-01","kind":"connection_accepted","channel":"linkedin","account":"demo-account-a","contact_id":"fictional-person-01","identity_confirmed":true,"source_reference":"fictional-acceptance-proof","received_at":"2026-12-12T12:00:00Z","original_text":"Conexão aceita no cenário fictício.","context":{"id":"fictional-person-01","version":1,"context_version":1,"paused":false}},
+    {"id":"fictional-event-02","kind":"human_response","channel":"linkedin","account":"demo-account-a","contact_id":"fictional-person-02","identity_confirmed":true,"source_reference":"fictional-message-02","received_at":null,"original_text":"Obrigado pelo contato. Podemos conversar na próxima semana, mas ainda preciso confirmar um horário.","context":{"id":"fictional-person-02","version":1,"context_version":1,"paused":true}},
+    {"id":"fictional-event-03","kind":"human_response","channel":"whatsapp","account":"demo-account-b","contact_id":"fictional-person-03","identity_confirmed":true,"source_reference":"fictional-message-03","received_at":null,"original_text":"A pessoa responsável é de outra área. Posso indicar o contato depois.","context":{"id":"fictional-person-03","version":1,"context_version":1,"paused":true}}
+  ]
+}

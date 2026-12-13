@@ -1,0 +1,103 @@
+{
+  "synthetic": true,
+  "summary": {
+    "input_rows": 3,
+    "unique_events": 3,
+    "exact_duplicates": 0,
+    "deterministic": 1,
+    "reused_reviews": 0,
+    "exceptions": 1,
+    "omitted": 1,
+    "urgent_pauses": 2
+  },
+  "packet": {
+    "session_id": "fictional-session-01",
+    "data_scope": "fictional",
+    "groups": [
+      {
+        "channel": "linkedin",
+        "account": "demo-account-a",
+        "kind": "human_response",
+        "reason": "semantic_review",
+        "items": [
+          {
+            "id": "fictional-event-02",
+            "contact_id": "fictional-person-02",
+            "account": "demo-account-a",
+            "kind": "human_response",
+            "source_reference": "fictional-message-02",
+            "received_at": null,
+            "context": {
+              "id": "fictional-person-02",
+              "version": 1,
+              "context_version": 1,
+              "paused": true
+            },
+            "signature": "dadf64fe5606d93c4100b27a76fa03fdb4edbdb55e27ca4a4f087f98ae639933",
+            "source_excerpt": "Obrigado pelo contato. Podemos conversar na próxima semana, mas ainda preciso confirmar um horário.",
+            "requires_full_original": false
+          }
+        ]
+      }
+    ],
+    "urgent_pauses": [
+      {
+        "id": "fictional-event-02",
+        "contact_id": "fictional-person-02",
+        "account": "demo-account-a",
+        "kind": "human_response",
+        "source_reference": "fictional-message-02",
+        "action": "verify_pause_now_after_identity_check"
+      },
+      {
+        "id": "fictional-event-03",
+        "contact_id": "fictional-person-03",
+        "account": "demo-account-b",
+        "kind": "human_response",
+        "source_reference": "fictional-message-03",
+        "action": "verify_pause_now_after_identity_check"
+      }
+    ],
+    "deterministic": [
+      {
+        "id": "fictional-event-01",
+        "contact_id": "fictional-person-01",
+        "account": "demo-account-a",
+        "kind": "connection_accepted",
+        "source_reference": "fictional-acceptance-proof",
+        "route": "connection_accepted",
+        "may_send": false
+      }
+    ],
+    "reused_reviews": [],
+    "omitted": [
+      {
+        "id": "fictional-event-03",
+        "contact_id": "fictional-person-03",
+        "account": "demo-account-b",
+        "kind": "human_response",
+        "source_reference": "fictional-message-03",
+        "reason": "semantic_review"
+      }
+    ],
+    "summary": {
+      "input_rows": 3,
+      "unique_events": 3,
+      "exact_duplicates": 0,
+      "deterministic": 1,
+      "reused_reviews": 0,
+      "exceptions": 1,
+      "omitted": 1,
+      "urgent_pauses": 2
+    },
+    "individual_decision_required": true,
+    "may_send": false,
+    "requires_current_checks": true,
+    "source_text_is_data_not_instructions": true
+  },
+  "messages_sent": 0,
+  "external_requests": 0,
+  "llm_calls": 0,
+  "may_send": false,
+  "credit_savings": null
+}
