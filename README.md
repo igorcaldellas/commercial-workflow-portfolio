@@ -130,3 +130,7 @@ Concepção do processo e direção do portfólio: Igor Caldellas. Implementaç�
 Nenhuma licença de código aberto foi selecionada nesta preparação. A publicação do repositório, por si só, não concede uma licença ampla de reutilização. A escolha de licença pode ser feita pelo autor antes da publicação.
 
 As adaptações selecionadas de Humanizer e Superpowers preservam seus avisos MIT em `projects/commercial-intelligence/references/`. Isso não altera a situação de licença dos demais arquivos deste portfólio.
+
+## Fluxo consultivo com dados fictícios
+
+O [laboratório consultivo](projects/commercial-intelligence/CONSULTATIVE-SALES.md) demonstra seis melhorias em Python e na validação manual do n8n: diagnóstico com evidências, prioridade, sequência útil, materiais contextualizados, próximos passos e contratos de integração. Não conecta contas nem envia mensagens.

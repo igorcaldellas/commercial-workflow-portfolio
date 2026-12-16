@@ -102,3 +102,7 @@ The production process remains unchanged. A future adapter can consume authorize
 ## Efficient preparation and optional local AI
 
 [AI-EFFICIENCY.md](AI-EFFICIENCY.md) adds a reproducible review-reuse fixture to the same 120-contact cohort. Python preserves pauses and exposes changed, incomplete and duplicate records. The manual n8n result includes its reconciled report without calling a model. An optional Ollama experiment uses 48 fictional messages; it is disabled by default and has no operational approval. Humanizer writing guidance and selected Superpowers maintenance practices are documented separately. These changes do not claim measured credit savings, a production incremental CRM sync or a new n8n editor validation.
+
+## Consultative process
+
+[CONSULTATIVE-SALES.md](CONSULTATIVE-SALES.md) documents six tested, independent fictional examples included in the fixed local adapter response and inactive manual n8n safety gate.

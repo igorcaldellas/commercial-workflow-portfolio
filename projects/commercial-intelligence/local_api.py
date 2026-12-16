@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pipeline import run
 from efficiency import build_report
 from session_workflow import build_session_demo
+from operational_quality import build_consultative_demo
 
 LOCK = threading.Lock()
 class Handler(BaseHTTPRequestHandler):
@@ -29,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
         if not LOCK.acquire(blocking=False):
             self.send_error(409); return
         try:
-            result = json.dumps({"ok": True, "metrics": run(), "efficiency": build_report(), "session": build_session_demo()}).encode()
+            result = json.dumps({"ok": True, "metrics": run(), "efficiency": build_report(), "session": build_session_demo(), "consultative": build_consultative_demo()}).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(result)))

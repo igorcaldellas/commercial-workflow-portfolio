@@ -1,0 +1,117 @@
+{
+  "synthetic": true,
+  "may_send": false,
+  "improvements": {
+    "discovery_and_reusable_brief": {
+      "opportunity_id": "fictional-discovery-01",
+      "signature": "32335d6c19906b5e5244b564c13064b3f3439c57bc00d90ee6da2ed725b17a4b",
+      "source_reference": "fictional-consolidated-note",
+      "source_version": 1,
+      "fields": {
+        "challenges": {
+          "state": "confirmed",
+          "value": "less rework",
+          "evidence": [
+            {
+              "value": "less rework",
+              "quote": "We want less rework in document review.",
+              "author": "Fictional process owner",
+              "reference": "fictional-consolidated-note"
+            }
+          ]
+        },
+        "goals": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "plans": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "timeline": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "consequences": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "implications": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "budget": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        },
+        "decision_process": {
+          "state": "not_informed",
+          "value": null,
+          "evidence": []
+        }
+      },
+      "missing": [
+        "goals",
+        "plans",
+        "timeline",
+        "consequences",
+        "implications",
+        "budget",
+        "decision_process"
+      ],
+      "exceptions": 0,
+      "reused": true,
+      "budget_required_for_first_conversation": false,
+      "may_advance_stage": false,
+      "writes": 0
+    },
+    "buyer_priority": {
+      "priority": "preserve_restriction",
+      "may_send": false
+    },
+    "useful_sequence": {
+      "state": "reuse_reviewed_text",
+      "rewrite": false,
+      "may_send": false
+    },
+    "contextual_material": {
+      "mode": "compare_options_and_advise",
+      "brief_signature": "32335d6c19906b5e5244b564c13064b3f3439c57bc00d90ee6da2ed725b17a4b",
+      "outline": [
+        "Confirm diagnosis",
+        "Compare options and limitations",
+        "Recommend a next step"
+      ],
+      "demo_available": false,
+      "proposal_created": false,
+      "may_send": false
+    },
+    "complete_next_step": {
+      "state": "prepared",
+      "missing": [],
+      "existing_task_id": "fictional-task-01",
+      "tasks_created": 0,
+      "may_send": false
+    },
+    "integration_contract": {
+      "state": "prepared",
+      "owner": "Reviewed relationships, stages, ownership and activities",
+      "read": "Select explicit fields and IDs; paginate within the requested scope",
+      "conflict": "Preserve the current value and reconcile versions using the existing field policy",
+      "retry_uncertain_write": false,
+      "writes": 0,
+      "new_access": false
+    }
+  },
+  "messages_sent": 0,
+  "external_requests": 0,
+  "writes": 0,
+  "llm_calls": 0,
+  "token_savings": null
+}

@@ -36,6 +36,10 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(data['session']['summary']['urgent_pauses'],2)
         self.assertEqual(data['session']['summary']['omitted'],1)
         self.assertNotIn('details',data['session'])
+        self.assertTrue(data['consultative']['synthetic'])
+        self.assertEqual(len(data['consultative']['improvements']),6)
+        self.assertEqual(data['consultative']['writes'],0)
+        self.assertFalse(data['consultative']['may_send'])
     def test_disallows_arbitrary_input_and_browser_origins(self):
         for payload,origin,expected in [({'dataset':'live'},None,400),({'dataset':'synthetic-v1'},'https://example.com',403),({'dataset':'synthetic-v1','path':'anything'},None,400)]:
             with self.assertRaises(HTTPError) as error:self.request(payload,origin)

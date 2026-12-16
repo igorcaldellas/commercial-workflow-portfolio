@@ -9,11 +9,12 @@ assert.equal(w.connections['Run local Python ETL'].main[0][0].node,'Check safety
 const metrics=JSON.parse(fs.readFileSync(root+'/output/metrics.json','utf8'));
 const efficiency=JSON.parse(fs.readFileSync(root+'/output/efficiency.json','utf8'));
 const session=JSON.parse(fs.readFileSync(root+'/output/session-demo.json','utf8'));
+const consultative=JSON.parse(fs.readFileSync(root+'/output/consultative-demo.json','utf8'));
 const code=new Function('$input',w.nodes[2].parameters.jsCode);
-assert.equal(code({first:()=>({json:{ok:true,metrics,efficiency,session}})})[0].json.status,'ready');
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics:{...metrics,messages_sent:1},efficiency,session}})}),/gate/);
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency:{...efficiency,may_send:true},session}})}),/gate/);
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency:{...efficiency,input_rows:999},session}})}),/gate/);
+assert.equal(code({first:()=>({json:{ok:true,consultative,metrics,efficiency,session}})})[0].json.status,'ready');
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics:{...metrics,messages_sent:1},efficiency,session}})}),/gate/);
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics,efficiency:{...efficiency,may_send:true},session}})}),/gate/);
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics,efficiency:{...efficiency,input_rows:999},session}})}),/gate/);
 assert.deepEqual(efficiency.counts,{review:4,preserve_pause:1,reuse_demo_review:116});
 const model=JSON.parse(fs.readFileSync(root+'/powerbi/CommercialIntelligence.SemanticModel/model.bim','utf8')).model;
 assert.equal(model.tables.length,7);assert.equal(model.relationships.length,6);
@@ -21,10 +22,10 @@ for(const r of model.relationships){for(const [t,c] of [[r.fromTable,r.fromColum
 const measures=model.tables.flatMap(t=>t.measures||[]);assert.equal(measures.length,14);
 assert.match(measures.find(m=>m.name==='Win Rate').expression,/\[Won\] \+ \[Lost\]/);
 for(const table of model.tables){assert.equal(table.partitions[0].source.type,'m');assert.ok(!JSON.stringify(table).includes('File.Contents'));}
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency,session:{...session,may_send:true}}})}),/Session safety/);
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency,session:{...session,summary:{...session.summary,omitted:0}}}})}),/Session reconciliation/);
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics,efficiency,session:{...session,may_send:true}}})}),/Session safety/);
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics,efficiency,session:{...session,summary:{...session.summary,omitted:0}}}})}),/Session reconciliation/);
 const missingUrgency=JSON.parse(JSON.stringify(session));missingUrgency.packet.urgent_pauses=[];
-assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency,session:missingUrgency}})}),/Session coverage/);
+assert.throws(()=>code({first:()=>({json:{ok:true,consultative,metrics,efficiency,session:missingUrgency}})}),/Session coverage/);
 const probe=JSON.parse(fs.readFileSync(root+'/n8n/safe-error-probe.json','utf8'));
 assert.equal(probe.active,false);assert.deepEqual(probe.nodes.map(n=>n.type),['n8n-nodes-base.webhook','n8n-nodes-base.stopAndError']);
 assert.equal(probe.nodes.some(n=>n.credentials),false);
@@ -39,3 +40,5 @@ const safe=errorCode({first:()=>({json:{workflow:{id:'fictional-workflow'},execu
 assert.equal(safe.execution_id,'fictional-execution');assert.equal(safe.retry_automatically,false);
 assert.equal(safe.messages_sent,0);assert.equal(JSON.stringify(safe).includes('private fictional error body'),false);
 console.log('PASS: n8n graph and safety code, BI references and measures, synthetic public project scan');
+
+assert.throws(()=>code({first:()=>({json:{ok:true,metrics,efficiency,session,consultative:{...consultative,writes:1}}})}),/Consultative safety/);
