@@ -4,7 +4,7 @@ Portfólio independente de **Igor Caldellas**, Business Development Manager com 
 
 O projeto demonstra como organizo um processo comercial e transformo atividades em informação para decisão. Estruturei e opero processos comerciais com ampla autonomia; esta implementação pública é uma demonstração independente, com dados inteiramente fictícios.
 
-**Demonstração online atualizada:** [Portfólio](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site) · [Português](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/pt.html)
+**Demonstração online atualizada:** [Portfólio](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site) · [Português](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/pt.html) · [English](https://igor-caldellas-commercial-portfolio.fondhelix32.chatgpt.site/index.html)
 
 ## O que explorar
 
@@ -134,3 +134,7 @@ As adaptações selecionadas de Humanizer e Superpowers preservam seus avisos MI
 ## Fluxo consultivo com dados fictícios
 
 O [laboratório consultivo](projects/commercial-intelligence/CONSULTATIVE-SALES.md) demonstra seis melhorias em Python e na validação manual do n8n: diagnóstico com evidências, prioridade, sequência útil, materiais contextualizados, próximos passos e contratos de integração. Não conecta contas nem envia mensagens.
+
+## Idiomas do site
+
+As oito páginas das quatro experiências têm versões em português e inglês, com seletor EN/PT e navegação no idioma escolhido. As traduções são revisadas e estáticas; não há chamada de tradução, modelo ou rastreamento. `python scripts/build-locales.py` recria as duas páginas traduzidas a partir dos dicionários revisados em `scripts/` e para se encontrar conteúdo sem tradução. Os valores e cenários fictícios permanecem os mesmos; formatação numérica pode variar por idioma.
