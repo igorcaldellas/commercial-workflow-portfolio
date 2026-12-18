@@ -8,6 +8,7 @@ O projeto demonstra como organizo um processo comercial e transformo atividades 
 
 ## O que explorar
 
+- [Busca com fontes para redação comercial](projects/commercial-intelligence/OPEN-NOTEBOOK.md) — piloto manual com Open Notebook e exemplo fictício de conferência de citações.
 - [Entrada estruturada e contexto compacto](projects/commercial-intelligence/SESSION-WORKFLOW.md): três eventos fictícios demonstram reuso, exceções agrupadas, preservação de pausas e medição por execução, integrados ao fluxo manual Python/n8n.
 
 - [Qualidade operacional com Python e n8n](projects/commercial-intelligence/OPERATIONAL-QUALITY.md): preparo de respostas, governança de campos, retentativas limitadas e indicadores com exemplos executáveis inteiramente fictícios.
